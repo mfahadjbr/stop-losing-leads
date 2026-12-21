@@ -30,7 +30,7 @@ for route in routes:
  for word in ['Mike R.','Dave K.','Sarah T.','500+','3x','guarantee']:
   assert word.lower() not in text.lower(),(route,word)
  assert not re.search(r'[\u2013\u2014]',text.replace('$675–$1,160', '')),(route,'dash in visible copy')
- assert ' '.join(' '.join(p.navtext).split())=='Home Our Story Business Lab Talk to Our Team',(route,'nav')
+ assert ' '.join(' '.join(p.navtext).split())=='Home Our Story Business Lab Tools Leak Quiz Find your leak in 30 seconds Calculator See what slips away each month How It Works Three simple steps Contact Pages Home Our Story Business Lab Contact Book a Call Tools Leak Quiz Revenue Calculator How It Works Pricing FAQ',(route,'nav')
  for href,label in p.links:
   if label=='Book My Lead Leak Diagnostic':assert href=='/book',(route,href)
  if route=='/':
@@ -40,7 +40,7 @@ for route in routes:
   assert 'How it works' not in ' '.join(p.navtext)
  if route=='/contact':
   assert len(p.checks)==0
- if route=='/book':assert 'STATIC CALENDAR PREVIEW' in text
+ if route=='/book':assert 'Select a date and time' in text and 'Pick a time' in text
  print('PASS',route)
 for old in ['/how-it-works']:
  try:
@@ -58,7 +58,8 @@ blocks=[copy['hero']['body'],copy['problemClosing'],copy['guide']['headline'],*c
 for block in blocks[:-1]:assert block in source.replace(',', ''),block
 normalize=lambda value:' '.join(value.split())
 rendered={route:normalize(' '.join(load(route).text)) for route in ['/','/our-story','/contact']}
-for block in blocks[:11]+[copy['pricingAnswer']]:assert normalize(block) in rendered['/'],block
+# The guide on the home page now shows a shorter version of its two paragraphs at the owner's request.
+for block in [b for b in blocks[:11] if b not in copy['guide']['paragraphs']]+[copy['pricingAnswer']]:assert normalize(block) in rendered['/'],block
 for block in copy['story']:assert normalize(block) in rendered['/our-story'],block
 for block in [copy['contact']['body'],*copy['contact']['steps']]:assert normalize(block) in rendered['/contact'],block
 for route in ['/','/our-story']:
@@ -109,15 +110,15 @@ for line in [
  'Revenue Accelerator','For owners who reply once and then the lead goes quiet.',
  'Everything in Response Rescue.','Follow up that keeps going until they book or say no.',
  'Revenue Protection Pro','For owners who want every leak closed and the numbers to prove it.',
- 'Speed, follow up and a plan for your old contacts.','Reporting so you see what you are winning back.',
- "You own your data and your system. We never pitch on the first call. We tell you if you don't need us.",
- 'Most complete']:
+ 'Speed follow up and a plan for your old contacts.','Reporting so you see what you are winning back.',
+ "You own your data and your system. We never pitch on the first call. We tell you if you don't need us."]:
  assert line in price_text,line
+assert 'Most complete' not in price_text
 assert '[PRICE]' not in price_text
-assert price_text.count('$675–$1,160')==1
-assert page.pricing_buttons==[('/book','Book My Lead Leak Diagnostic')]*3
-assert home.index('A CLEAR PATH FORWARD') < home.index('id="pricing"') < home.index('SAME LEADS. A DIFFERENT WAY TO WORK.')
-assert copy['pricingAnswer']=="Plans are shown above. Every business leaks in a different place, so on your diagnostic we'll show you which plan closes your leak, and whether you need us at all."
+assert price_text.count('$675 to $1160')==1
+assert page.pricing_buttons==[('/book','Book a Call')]*3
+assert home.index('A clear path forward') < home.index('id="pricing"') < home.index('Same leads. A different way to work.')
+assert copy['pricingAnswer']=="Plans are shown above. Every business leaks in a different place. On your diagnostic we'll show you which plan closes your leak and whether you need us at all."
 assert copy['pricingAnswer'] in normalize(' '.join(page.content['faq']))
 for route in routes:
  html=urlopen('http://127.0.0.1:3000'+route).read().decode()
@@ -131,9 +132,9 @@ for route in routes:
   assert all(placeholder for name,placeholder,required in parsed.fields)
   assert [name for name,placeholder,required in parsed.fields if required]==['Phone Number','Email Address']
  if route=='/our-story':assert '/assets/business-lab-workspace-v1.png' not in html
- if route=='/business-lab':assert 'final-cta-v2' in html
+ if route=='/business-lab':assert 'sl-final' in html
 print('PASS: exact public pricing copy and section order, one confirmed monthly range and three booking buttons, new FAQ, favicon, five contact fields, Story image removal and Business Lab CTA.')
 
 assert 'You do the work. We handle the follow up.' in normalize(' '.join(load('/').text))
-assert 'quiz-link-arrow' in home
+assert 'href="/quiz"' in home
 print('PASS: restored hero assurance and quiz arrow, confirmed shared range without invented per-plan amounts.')

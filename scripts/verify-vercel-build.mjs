@@ -17,7 +17,7 @@ for (const [path, expected] of [
   ['/business-lab', 'with other owners.'],
   ['/contact', 'Full Name'],
   ['/quiz', 'Lead Leak Quiz.'],
-  ['/book', 'Lead Leak Diagnostic.'],
+  ['/book', 'Select a date and time'],
 ]) {
   const response = await server.fetch(new Request('https://sllhq-build-test.example' + path));
   assert.equal(response.status, 200, path);

@@ -31,3 +31,11 @@ Latest override completed:
 Latest confirmed override: one shared $675 to $1,160 monthly range replaces card price placeholders. Hero closing line restored and quiz arrow restyled.
 
 - [x] Center-raised Revenue Accelerator with layered side cards, restrained shine/glow and responsive monthly range badge
+
+Ads That Converts port:
+- [x] ATC navbar in SLL theme with SLL logo and mobile menu
+- [x] Rolling label button hover, letter and word blur reveals, staggered cards and card hover
+- [x] ATC three step booking calendar on /book with email draft fallback
+- [x] Leak calculator on Home
+- [x] Remove filler labels and placeholder notes
+- [x] Booking made static with a thank you screen at user request
